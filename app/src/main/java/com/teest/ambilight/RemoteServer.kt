@@ -146,7 +146,7 @@ object RemoteServer {
                 val json = SettingsSchema.toJson(ctx, prefs)
                     .put("status", AmbilightState.status.value)
                     .put("running", AmbilightState.running.value)
-                    .put("version", UpdateManager.installed(ctx).first)
+                    .put("version", UpdateManager.installed(ctx).first).put("log", AppLog.get(ctx))
                 respond(sock, 200, "application/json", json.toString())
             }
             req.method == "POST" && req.path == "/api/set" -> {
@@ -162,7 +162,7 @@ object RemoteServer {
                     val json = SettingsSchema.toJson(ctx, prefs)
                         .put("status", AmbilightState.status.value)
                         .put("running", AmbilightState.running.value)
-                        .put("version", UpdateManager.installed(ctx).first)
+                        .put("version", UpdateManager.installed(ctx).first).put("log", AppLog.get(ctx))
                     respond(sock, 200, "application/json", json.toString())
                 }
             }

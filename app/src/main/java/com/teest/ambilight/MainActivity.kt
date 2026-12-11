@@ -71,6 +71,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         for (page in PAGES) if (page.xml != 0) PreferenceManager.setDefaultValues(this, page.xml, false)
         prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        AppLog.add(this, describeOpen("App erstellt", savedInstanceState != null))
         setContentView(R.layout.activity_main)
         window.setBackgroundDrawable(ColorDrawable(ContextCompat.getColor(this, R.color.bg)))
 
@@ -133,6 +134,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        AppLog.add(this, describeOpen("App erneut geöffnet", false, intent))
         handleAutostart(intent)
     }
 
@@ -201,6 +203,13 @@ class MainActivity : AppCompatActivity() {
             else -> "#80868B"
         },
     )
+
+    private fun describeOpen(what: String, restored: Boolean, i: Intent = intent): String {
+        val from = referrer?.let { it.host ?: it.toString() } ?: "unbekannt"
+        val extras = if (i.getBooleanExtra(EXTRA_AUTOSTART, false)) ", Autostart" else ""
+        val running = if (AmbilightState.running.value) ", Ambilight läuft" else ""
+        return "$what (von $from, ${i.action ?: "ohne Aktion"}${if (restored) ", wiederhergestellt" else ""}$extras$running)"
+    }
 
     private fun handleAutostart(intent: Intent?) {
         val i = intent ?: return

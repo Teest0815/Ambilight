@@ -119,6 +119,7 @@ class CaptureService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
+            AppLog.add(this, "Ambilight über „Stoppen“ beendet")
             stopSelf()
             return START_NOT_STICKY
         }
@@ -181,6 +182,7 @@ class CaptureService : Service() {
         // Android 14 requires a callback before the virtual display is created.
         proj.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
+                AppLog.add(this@CaptureService, "Bildschirmaufnahme vom System beendet")
                 stopSelf()
             }
         }, Handler(Looper.getMainLooper()))
@@ -194,6 +196,7 @@ class CaptureService : Service() {
         dpi = dm.densityDpi
 
         paused = false
+        AppLog.add(this, "Ambilight gestartet")
         AmbilightState.running.value = true
         AmbilightState.status.value = "Warte auf Bild …"
         loopJob = scope.launch {
@@ -738,6 +741,7 @@ class CaptureService : Service() {
     }
 
     override fun onDestroy() {
+        AppLog.add(this, "Ambilight-Dienst beendet")
         RemoteServer.release("service")
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
         if (receiverRegistered) {

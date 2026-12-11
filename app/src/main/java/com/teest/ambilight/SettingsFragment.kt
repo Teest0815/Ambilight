@@ -82,6 +82,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
         super.onResume()
         preferenceManager.sharedPreferences?.registerOnSharedPreferenceChangeListener(visibilityListener)
         updateVisibility()
+        findPreference<Preference>("app_log")?.let {
+            it.summary = AppLog.get(requireContext())
+            it.isSingleLineTitle = false
+        }
     }
 
     override fun onPause() {

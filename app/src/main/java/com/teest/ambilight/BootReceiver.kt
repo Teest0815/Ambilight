@@ -9,7 +9,9 @@ import androidx.preference.PreferenceManager
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        if (!prefs.getBoolean("auto_start", false)) return
+        val auto = prefs.getBoolean("auto_start", false)
+        AppLog.add(context, "Systemstart-Signal (${intent.action}), Autostart ${if (auto) "an" else "aus"}")
+        if (!auto) return
         val open = Intent(context, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             putExtra(MainActivity.EXTRA_AUTOSTART, true)

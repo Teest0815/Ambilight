@@ -39,4 +39,9 @@
         android:title="Repository"
         app:useSimpleSummaryProvider="true" />
 
+    <Preference
+        android:key="app_log"
+        android:selectable="false"
+        android:title="Protokoll (zur Fehlersuche)" />
+
 </PreferenceScreen>
